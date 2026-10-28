@@ -12,23 +12,19 @@ Everything in this history comes from matsne.gov.ge and can be rebuilt from it. 
   - `parse_doc.py` deae052b29638a8649cb6991489fe19834bcd8a714e1381be4ece8affb2e1fa5
   - `inforce.py` 28fc46d363d078e718507f02270a7d331446667feddccbe2998cddae14caf76d
   - `matsne.py` 70636f3658df892eb38e19991868f1e76a349d05c9d94c3145d966243a8fa5ef
-  - `fetch_catalogue.py` a2885609fb11405d7b508dd8f9b698ed3f7d2dbbd09f7c3e0495e47a065263ab
-  - `fetch_versions.py` e8bb66e455e92ef291110319060c4fddc96e324e33e798e45450dcfb1cba1083
   - `docs.py` 134defab81a7e83eb768e06ecf05d01392e9777034a46f7192bf2a7aabef5950
 
 ## Steps
 
 ```sh
 cd tools/build
-python fetch_catalogue.py               # search listing (group 1000003, "law"; 11 pages) + each law's page -> .cache/
-python fetch_versions.py                # every ?publication=N page and every amending act's page -> .cache/
-python fetch_versions.py --sums          # .cache/sha256.tsv
+# the retrieved pages (sha256 in data/page-sha256.tsv), where build.py reads them
 python build.py ../../../georgia-law-rebuilt --today 2026-10-28
 ```
 
 `--today` dates the documentation commit and splits `main` from `future`; it is required, so a rebuild never depends on the day it is run. The builder refuses to write into a non-empty folder that is not an earlier build, and keeps `origin` when it rebuilds one.
 
-Matsne adds publications as laws change, so a later fetch gives a longer history. To rebuild this exact history, use pages whose sha256 match `data/page-sha256.tsv`.
+Matsne adds publications as laws change, so a later retrieval gives a longer history. To rebuild this exact history, use pages whose sha256 match `data/page-sha256.tsv`.
 
 ## Sources
 
@@ -37,9 +33,9 @@ Matsne adds publications as laws change, so a later fetch gives a longer history
 - Publication: `https://matsne.gov.ge/ka/document/view/<id>?publication=<n>`
 - Amending act: `https://matsne.gov.ge/ka/document/view/<act id>`
 
-## Fetch rate
+## Bulk data
 
-Matsne's firewall refused about 1 request in 250 with an "Access Denied" page, which was detected and retried. At that rate a full fetch from nothing takes about 70 hours; a rebuild from the cache makes no requests.
+- Matsne offers no bulk download or API for its texts.
 
 ## Decisions
 
