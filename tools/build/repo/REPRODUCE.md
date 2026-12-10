@@ -52,4 +52,4 @@ Matsne adds publications as laws change, so a later retrieval gives a longer his
 
 ## What the AI did
 
-Claude Code with Claude Opus 5.5 (`claude-opus-5-5`) wrote the scripts, chose the rules above and ran the build and the checks. No AI model writes or changes legal text, and no model runs at fetch, parse or git-build time: the commit messages are built by code from Matsne's metadata.
+An AI model wrote the scripts, chose the rules above and ran the build and the checks. No AI model writes or changes legal text, and no model runs at fetch, parse or git-build time: the commit messages are built by code from Matsne's metadata.
